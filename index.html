@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  #root { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// CreateDui("https://<user>.github.io/<repo>/toggle/index?image=track", 72, 40)
+// CreateDui("https://<user>.github.io/<repo>/toggle/index?image=knob", 28, 28)
+var image = new URLSearchParams(location.search).get('image') || 'track';
+var root = document.getElementById('root');
+
+var parts = {
+  // toggle track (72x40): dark rounded pill; alpha/tint darker when off
+  'track': function () {
+    root.style.cssText = 'border-radius:999px;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.05);';
+  },
+  // toggle knob (28x28): white circle with soft glow
+  'knob': function () {
+    root.style.cssText = 'border-radius:50%;background:#f4f4f4;box-shadow:0 0 6px rgba(255,255,255,0.20);';
+  }
+};
+
+if (parts[image]) parts[image]();
+</script>
+</body>
+</html>
